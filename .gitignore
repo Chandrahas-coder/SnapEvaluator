@@ -1,0 +1,26 @@
+# Secrets and local configuration
+.env
+
+# Private answer sheets, generated database and exports
+backend/data/
+*.sqlite
+*.sqlite3
+*.db
+*.xlsx
+*.xls
+uploads/
+exports/
+
+# Python and model caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env/
+.cache/
+huggingface_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

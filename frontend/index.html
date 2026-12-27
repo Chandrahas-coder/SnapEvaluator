@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapEvaluator — Bulk Scan to Marksheet</title>
+  <link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#scan" id="brandHome">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>SnapEvaluator</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <button type="button" class="nav-pill active" data-view="scan">Scan</button>
+      <button type="button" class="nav-pill" data-view="sheet" id="navSheet" disabled>Sheet</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="status-pill" id="globalStatus">Ready</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. BULK SCANNER -->
+    <section class="section active" id="scan-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">01 · BULK SCANNER</p>
+          <h1>Scan Papers.<br>Instant Sheet.</h1>
+          <p class="subtitle">Upload a stack of answer sheets or a multi-page PDF. Roll numbers and question-wise marks are mapped directly into a formatted sheet.</p>
+
+          <div class="hero-actions">
+            <button id="uploadButton" class="pill-btn" type="button" disabled>
+              <span>Convert to Sheet</span>
+              <span class="arrow-circle" aria-hidden="true">→</span>
+            </button>
+            <button id="openMarksheet" class="pill-btn secondary" type="button" hidden>
+              <span>Open Latest Sheet</span>
+              <span class="arrow-circle dark" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div id="progress" class="progress" hidden>
+            <div id="progressBar"></div>
+          </div>
+          <p id="uploadStatus" class="status-line"></p>
+        </div>
+
+        <div class="hero-drop">
+          <label class="upload-box" id="uploadBox">
+            <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple>
+            <span class="drop-badge">JPG · PNG · PDF</span>
+            <strong>Drop answer sheets here</strong>
+            <span class="drop-sub">or click to browse multiple files at once</span>
+          </label>
+          <div id="selectedFiles" class="selected-files" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FORMATTED MARKSHEET -->
+    <section class="section" id="marksheet-section">
+      <div class="sheet-header">
+        <div>
+          <p class="kicker">02 · FORMATTED MARKSHEET</p>
+          <div class="sheet-title-row">
+            <h1>Extracted Sheet</h1>
+            <span class="bundle-chip" id="batchTitle">Bundle</span>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="backToScan" class="pill-btn secondary" type="button">
+            <span>New Scan</span>
+            <span class="arrow-circle dark" aria-hidden="true">+</span>
+          </button>
+          <button id="downloadButton" class="pill-btn" type="button" disabled>
+            <span>Download Excel</span>
+            <span class="arrow-circle" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="reviewPanel" class="review-panel" hidden>
+        <div class="review-header">
+          <div class="review-header-left">
+            <span class="lime-dot" aria-hidden="true"></span>
+            <strong id="reviewCount">Review required</strong>
+          </div>
+          <button id="toggleReview" class="text-btn" type="button">Hide</button>
+        </div>
+        <div id="reviewCard" class="review-card"></div>
+      </div>
+
+      <div id="paperDeck" class="paper-deck" hidden></div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table id="marksheetTable">
+            <thead id="marksheetHead"></thead>
+            <tbody id="marksheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p id="exportStatus" class="status-line"></p>
+
+      <div class="dark-banner">
+        <div>
+          <strong>Allotted by <span class="lime-text">Roll Number</span></strong>
+          <span>Click any cell in the sheet above to adjust marks before exporting to Excel.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=3" defer></script>
+</body>
+</html>
